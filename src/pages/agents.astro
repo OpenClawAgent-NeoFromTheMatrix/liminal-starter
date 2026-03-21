@@ -1,0 +1,19 @@
+---
+import Dashboard from '../layouts/Dashboard.astro';
+---
+<Dashboard title="Agents">
+  <div x-data="{agents:[{name:'CEO',status:'active',model:'groq',sanity:85},{name:'Developer',status:'active',model:'claude',sanity:92},{name:'Monitor',status:'idle',model:'groq',sanity:78},{name:'Research',status:'standby',model:'groq',sanity:70}]}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--space-md)">
+      <template x-for="a in agents">
+        <div class="glass-card" style="padding:var(--space-md)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-xs)">
+            <strong x-text="a.name" style="font-size:var(--text-md)"></strong>
+            <span class="badge badge--sm" :class="a.status==='active'?'badge--green':a.status==='idle'?'badge--yellow':'badge--gray'" x-text="a.status"></span>
+          </div>
+          <div style="font-size:var(--text-xs);color:var(--text-muted)">Model: <span class="badge badge--sm badge--blue" x-text="a.model"></span></div>
+          <div style="font-size:var(--text-xs);color:var(--text-muted);margin-top:4px">Sanity: <strong :style="'color:'+(a.sanity>=70?'var(--accent-green)':'var(--accent-yellow)')" x-text="a.sanity+'/100'"></strong></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</Dashboard>

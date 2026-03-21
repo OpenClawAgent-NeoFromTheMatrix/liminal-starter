@@ -1,0 +1,24 @@
+---
+import Dashboard from '../layouts/Dashboard.astro';
+---
+<Dashboard title="Setup Wizard">
+  <div x-data="{step:0, steps:['Welcome','API Keys','Agents','Budget','Review']}" >
+    <div style="display:flex;gap:4px;margin-bottom:var(--space-lg)">
+      <template x-for="(s,i) in steps"><div style="flex:1;height:4px;border-radius:2px" :style="'background:'+(i<=step?'var(--accent-cyan)':'rgba(255,255,255,0.1)')"></div></template>
+    </div>
+    <div class="glass-card" style="padding:var(--space-lg);max-width:600px">
+      <h2 x-text="steps[step]" style="margin:0 0 var(--space-md)"></h2>
+      <p style="color:var(--text-muted);margin-bottom:var(--space-lg)">
+        <span x-show="step===0">Set up your AI organization in 5 minutes.</span>
+        <span x-show="step===1">Enter your Groq API key to power your agents.</span>
+        <span x-show="step===2">Choose which agents to enable.</span>
+        <span x-show="step===3">Set daily and weekly token budgets.</span>
+        <span x-show="step===4">Review your configuration and launch.</span>
+      </p>
+      <div style="display:flex;gap:var(--space-sm);justify-content:flex-end">
+        <button class="btn btn--ghost btn--sm" @click="step>0&&step--" x-show="step>0">Back</button>
+        <button class="btn btn--primary btn--sm" @click="step<4?step++:alert('Setup complete!')" x-text="step<4?'Next':'Launch'"></button>
+      </div>
+    </div>
+  </div>
+</Dashboard>

@@ -1,0 +1,15 @@
+{
+  "name": "liminal-starter",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 3851",
+    "build": "astro build",
+    "preview": "astro preview --port 3851",
+    "start": "node dist/server/entry.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "@astrojs/node": "^9.0.0"
+  }
+}

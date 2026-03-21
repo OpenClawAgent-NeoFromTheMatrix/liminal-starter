@@ -1,0 +1,20 @@
+---
+import Dashboard from '../layouts/Dashboard.astro';
+---
+<Dashboard title="Tasks">
+  <div x-data="{tasks:[{name:'Daily standup',status:'pending',agent:'CEO',tokens:1200},{name:'Code review',status:'in_progress',agent:'Developer',tokens:45000},{name:'Security audit',status:'done',agent:'Cybersecurity',tokens:3000}]}">
+    <table class="glass-table" style="width:100%">
+      <thead><tr><th>Task</th><th>Agent</th><th>Tokens</th><th>Status</th></tr></thead>
+      <tbody>
+        <template x-for="t in tasks">
+          <tr>
+            <td><strong x-text="t.name"></strong></td>
+            <td x-text="t.agent"></td>
+            <td x-text="t.tokens>=1000?Math.round(t.tokens/1000)+'K':t.tokens"></td>
+            <td><span class="badge badge--sm" :class="t.status==='done'?'badge--green':t.status==='in_progress'?'badge--cyan':'badge--gray'" x-text="t.status.replace('_',' ')"></span></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+</Dashboard>

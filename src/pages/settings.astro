@@ -1,0 +1,24 @@
+---
+import Dashboard from '../layouts/Dashboard.astro';
+---
+<Dashboard title="Settings">
+  <div x-data="{model:'groq',budget:100000,apiKey:'',saved:false}" class="glass-card" style="padding:var(--space-md);max-width:500px">
+    <div style="margin-bottom:var(--space-md)">
+      <label style="font-size:var(--text-xs);color:var(--text-muted);display:block;margin-bottom:4px">Default Model</label>
+      <select class="input input--sm" x-model="model" style="width:100%">
+        <option value="groq">Groq (Free)</option>
+        <option value="claude">Claude (Paid)</option>
+      </select>
+    </div>
+    <div style="margin-bottom:var(--space-md)">
+      <label style="font-size:var(--text-xs);color:var(--text-muted);display:block;margin-bottom:4px">Daily Token Budget</label>
+      <input type="number" class="input input--sm" x-model="budget" style="width:100%">
+    </div>
+    <div style="margin-bottom:var(--space-md)">
+      <label style="font-size:var(--text-xs);color:var(--text-muted);display:block;margin-bottom:4px">Groq API Key</label>
+      <input type="password" class="input input--sm" x-model="apiKey" placeholder="gsk_..." style="width:100%">
+    </div>
+    <button class="btn btn--primary btn--sm" @click="saved=true;setTimeout(()=>saved=false,2000)">Save Settings</button>
+    <span x-show="saved" x-transition style="color:var(--accent-green);font-size:var(--text-xs);margin-left:8px">Saved!</span>
+  </div>
+</Dashboard>

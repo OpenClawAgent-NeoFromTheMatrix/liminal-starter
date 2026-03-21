@@ -1,0 +1,15 @@
+---
+import Dashboard from '../layouts/Dashboard.astro';
+---
+<Dashboard title="Metrics">
+  <div x-data="{kpis:{uptime:99.5,cost:0,tasks_done:12,tokens_today:45000,agents_active:4,quality:87}}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--space-md);margin-bottom:var(--space-lg)">
+      <template x-for="[key,val] in Object.entries(kpis)">
+        <div class="glass-card" style="padding:var(--space-sm);text-align:center">
+          <div style="font-size:var(--text-xs);color:var(--text-muted);text-transform:uppercase" x-text="key.replace(/_/g,' ')"></div>
+          <div style="font-size:var(--text-xl);font-weight:700" x-text="key.includes('cost')?'$'+val:key.includes('token')?Math.round(val/1000)+'K':key.includes('pct')||key.includes('uptime')||key.includes('quality')?val+'%':val"></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</Dashboard>

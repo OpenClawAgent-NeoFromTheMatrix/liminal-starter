@@ -1,0 +1,32 @@
+---
+interface Props { title: string; }
+const { title } = Astro.props;
+const navItems = [
+  { href: '/', label: 'Setup', active: Astro.url.pathname === '/' },
+  { href: '/agents', label: 'Agents', active: Astro.url.pathname === '/agents' },
+  { href: '/tasks', label: 'Tasks', active: Astro.url.pathname === '/tasks' },
+  { href: '/metrics', label: 'Metrics', active: Astro.url.pathname === '/metrics' },
+  { href: '/settings', label: 'Settings', active: Astro.url.pathname === '/settings' },
+];
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} — Liminal Starter</title>
+  <link rel="stylesheet" href="/css/liminal.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+</head>
+<body style="background:var(--bg-base);color:var(--text-primary);font-family:var(--font-sans);margin:0;display:flex;min-height:100vh">
+  <nav class="sidebar" style="width:200px;padding:var(--space-md);border-right:1px solid var(--glass-border)">
+    <div style="font-size:var(--text-lg);font-weight:700;margin-bottom:var(--space-lg);color:var(--accent-cyan)">Liminal</div>
+    {navItems.map(item => (
+      <a href={item.href} style={`display:block;padding:8px 12px;border-radius:6px;margin-bottom:4px;text-decoration:none;font-size:var(--text-sm);color:${item.active ? 'var(--accent-cyan)' : 'var(--text-muted)'};background:${item.active ? 'rgba(6,182,212,0.1)' : 'transparent'}`}>{item.label}</a>
+    ))}
+  </nav>
+  <main style="flex:1;padding:var(--space-lg);overflow-y:auto">
+    <h1 style="margin:0 0 var(--space-lg);font-size:var(--text-xl)">{title}</h1>
+    <slot />
+  </main>
+</body>
+</html>
