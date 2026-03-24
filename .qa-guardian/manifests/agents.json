@@ -1,0 +1,8 @@
+{
+  "feature": "agents",
+  "page": "/agents",
+  "elements_created": [{"selector": "main", "role": "content"}],
+  "files_touched": ["src/pages/agents.astro"],
+  "intended_behavior": "agents page renders correctly",
+  "api_dependencies": []
+}

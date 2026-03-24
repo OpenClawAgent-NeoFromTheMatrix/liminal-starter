@@ -1,0 +1,15 @@
+{
+  "project": "liminal-starter",
+  "stack": "astro",
+  "url": "http://localhost:3851",
+  "probes": ["http_status", "http_json_schema", "console_error_capture", "selector_visible"],
+  "schedule": {
+    "heartbeat_interval": "6h",
+    "decay_window": "72h"
+  },
+  "budget": {
+    "max_tokens_per_week": 500000
+  },
+  "hooks": false,
+  "core_path": "/home/ubuntu/.openclaw/qa-guardian-core"
+}

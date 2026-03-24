@@ -1,0 +1,8 @@
+{
+  "feature": "tasks",
+  "page": "/tasks",
+  "elements_created": [{"selector": "main", "role": "content"}],
+  "files_touched": ["src/pages/tasks.astro"],
+  "intended_behavior": "tasks page renders correctly",
+  "api_dependencies": []
+}

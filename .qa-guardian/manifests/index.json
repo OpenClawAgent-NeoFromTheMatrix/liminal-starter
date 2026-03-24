@@ -1,0 +1,8 @@
+{
+  "feature": "index",
+  "page": "/index",
+  "elements_created": [{"selector": "main", "role": "content"}],
+  "files_touched": ["src/pages/index.astro"],
+  "intended_behavior": "index page renders correctly",
+  "api_dependencies": []
+}

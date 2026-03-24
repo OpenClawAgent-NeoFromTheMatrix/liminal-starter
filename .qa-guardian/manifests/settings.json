@@ -1,0 +1,8 @@
+{
+  "feature": "settings",
+  "page": "/settings",
+  "elements_created": [{"selector": "main", "role": "content"}],
+  "files_touched": ["src/pages/settings.astro"],
+  "intended_behavior": "settings page renders correctly",
+  "api_dependencies": []
+}

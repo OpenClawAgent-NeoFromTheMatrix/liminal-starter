@@ -1,0 +1,8 @@
+{
+  "feature": "metrics",
+  "page": "/metrics",
+  "elements_created": [{"selector": "main", "role": "content"}],
+  "files_touched": ["src/pages/metrics.astro"],
+  "intended_behavior": "metrics page renders correctly",
+  "api_dependencies": []
+}
